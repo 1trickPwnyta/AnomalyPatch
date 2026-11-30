@@ -43,7 +43,7 @@ namespace AnomalyPatch.AvoidDreadLeather
     {
         public static void ModifyApparelScore(ref float score, Pawn pawn, Apparel ap)
         {
-            if (AnomalyPatchSettings.AvoidDreadLeather && ap.Stuff == ThingDefOf.Leather_Dread)
+            if (AnomalyPatchSettings.AvoidDreadLeather && ModsConfig.AnomalyActive && ap.Stuff == ThingDefOf.Leather_Dread)
             {
                 if (pawn == null || ThoughtUtility.CanGetThought(pawn, DefDatabase<ThoughtDef>.GetNamed("WearingDreadLeather"), true))
                 {

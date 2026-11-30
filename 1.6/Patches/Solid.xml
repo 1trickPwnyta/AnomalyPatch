@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-  <Operation Class="AnomalyPatch.PatchOperationReplaceIf">
-    <xpath>/Defs/BackstoryDef[defName="UnknownAdulthood"]/bodyTypeFemale</xpath>
-    <value>
-      <bodyTypeFemale>Female</bodyTypeFemale>
-    </value>
-	<setting>CreepjoinerBodyTypeFix</setting>
-  </Operation>
-  <Operation Class="AnomalyPatch.PatchOperationRemoveIf">
-    <xpath>/Defs/BackstoryDef[defName="UnknownAdulthood"]/bodyTypeGlobal</xpath>
-	<setting>CreepjoinerBodyTypeFix</setting>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Anomaly</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="AnomalyPatch.PatchOperationReplaceIf">
+          <xpath>/Defs/BackstoryDef[defName="UnknownAdulthood"]/bodyTypeFemale</xpath>
+          <value>
+            <bodyTypeFemale>Female</bodyTypeFemale>
+          </value>
+          <setting>CreepjoinerBodyTypeFix</setting>
+        </li>
+        <li Class="AnomalyPatch.PatchOperationRemoveIf">
+          <xpath>/Defs/BackstoryDef[defName="UnknownAdulthood"]/bodyTypeGlobal</xpath>
+          <setting>CreepjoinerBodyTypeFix</setting>
+        </li>
+      </operations>
+    </match>
   </Operation>
 </Patch>
