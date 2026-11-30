@@ -7,7 +7,7 @@ namespace AnomalyPatch.AtmosphericHeaterFactor
     {
         public static bool DisableNeedWarmClothesAlert(Map map)
         {
-            return AnomalyPatchSettings.AtmosphericHeaterFactor && map.listerBuildings.AllBuildingsColonistOfDef(DefDatabase<ThingDef>.GetNamed("AtmosphericHeater")).Any(b => (b.PowerComp as CompPowerTrader).PowerOn && b.GetComp<CompRefuelable>().HasFuel);
+            return AnomalyPatchSettings.AtmosphericHeaterFactor && ModsConfig.AnomalyActive && map.listerBuildings.AllBuildingsColonistOfDef(DefDatabase<ThingDef>.GetNamed("AtmosphericHeater")).Any(b => (b.PowerComp as CompPowerTrader).PowerOn && b.GetComp<CompRefuelable>().HasFuel);
         }
     }
 }

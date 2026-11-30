@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
-  <Operation Class="PatchOperationReplace">
-    <xpath>/Defs/IncidentDef[defName="DevourerWaterAssault"]/workerClass</xpath>
-    <value>
-      <workerClass>IncidentWorker_DevourerWaterAssaultFix</workerClass>
-    </value>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Anomaly</li>
+    </mods>
+    <match Class="PatchOperationReplace">
+      <xpath>/Defs/IncidentDef[defName="DevourerWaterAssault"]/workerClass</xpath>
+      <value>
+        <workerClass>IncidentWorker_DevourerWaterAssaultFix</workerClass>
+      </value>
+    </match>
   </Operation>
 </Patch>

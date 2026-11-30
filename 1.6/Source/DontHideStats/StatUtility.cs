@@ -7,7 +7,7 @@ namespace AnomalyPatch.DontHideStats
     {
         public static bool ShouldHideStats(ThingDef def)
         {
-            return def.hideStats && (!AnomalyPatchSettings.DontHideStats || (def != ThingDefOf.Metalhorror && def != ThingDef.Named("Revenant") && def != ThingDef.Named("Nociosphere")));
+            return def.hideStats && (!AnomalyPatchSettings.DontHideStats || !ModsConfig.AnomalyActive || (def != ThingDefOf.Metalhorror && def != ThingDef.Named("Revenant") && def != ThingDef.Named("Nociosphere")));
         }
     }
 }
